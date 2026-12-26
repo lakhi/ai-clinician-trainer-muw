@@ -1,0 +1,103 @@
+# This repository is public. The first two sections keep study material,
+# participant data and secrets out of it. Do not loosen them without checking
+# what would become visible, and do not bypass them with `git add -f`.
+
+# --- Study material and participant data --------------------------------------
+
+# Anything private that has to sit next to the code
+private/
+*.private.*
+
+# Personas, vignettes and prompts: ignored by default, only samples are allowed
+personas/*
+!personas/README.md
+!personas/sample*
+vignettes/*
+!vignettes/README.md
+!vignettes/sample*
+prompts/*
+!prompts/README.md
+!prompts/sample*
+
+# Recordings, transcripts, exports
+recordings/
+transcripts/
+exports/
+/data/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.webm
+*.flac
+*.pcm
+
+# Participant codes, survey data and working documents
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.sav
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+
+# Local databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# --- Secrets ------------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.bicepparam
+!*.example.bicepparam
+secrets/
+.azure/
+
+# --- Python -------------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Node / Next.js -----------------------------------------------------------
+
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+pnpm-debug.log*
+
+# --- Tools and operating system -----------------------------------------------
+
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
+~$*
+*.log
