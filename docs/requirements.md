@@ -26,7 +26,7 @@ This file is public. Persona content, vignettes and study design do not belong h
 | Requirement | Status |
 |---|---|
 | Screen 1, landing page: a welcome text and the code entry. After a valid code, the instructions panel with the ASQ information and a "Next" button appear on the same page | confirmed |
-| Screen 2, patient information: the parts of the vignette the researchers select, "Start conversation" button | confirmed |
+| Screen 2, patient information: a short text with the setting, meaning where the clinician works, and the parts of the vignette the researchers select, "Start conversation" button | confirmed |
 | Screen 3, conversation: the live conversation with an end button | confirmed |
 | Screen 4, thank you: a thank-you text and a link to the survey. Researchers also get a link to the recordings page | confirmed |
 | The landing page asks for nothing but the code | confirmed |
@@ -42,8 +42,8 @@ This file is public. Persona content, vignettes and study design do not belong h
 | Participants in the study get no popup. The model is fixed for them | confirmed |
 | Both models use the same persona, so that the comparison is fair | confirmed |
 | Both models use the same voice, `marin`, so that only the models are compared | confirmed |
-| GPT-Live-1.2 hands harder tasks to GPT-6.3 Astra with medium thinking, also EU-only | confirmed, tested on 30 December 2026 |
-| GPT-Live-1.2 works on our Azure account through Pydantic AI, EU-only | confirmed, tested on 29 December 2026 |
+| GPT-Live-1.2 hands harder tasks to GPT-6.3 Astra with medium thinking, also EU-only | confirmed, tested on 30-Dec-2026 |
+| GPT-Live-1.2 works on our Azure account through Pydantic AI, EU-only | confirmed, tested on 29-Dec-2026 |
 | Both models run through our own server: browser, our server, Azure. The server records both sides and ends the call | confirmed |
 
 Pydantic AI 2.85.0 rejects its Azure provider for GPT-Live, so its normal OpenAI connection is pointed at our Azure
@@ -57,7 +57,7 @@ full prompt to the browser when the call starts. The filter that prevents this f
 | Live voice conversation with one simulated patient | confirmed |
 | Works on laptops and desktops in current versions of Chrome, Edge, Safari and Firefox. On a phone, a note asks people to switch to a computer | confirmed |
 | No fixed target for how quickly the patient answers. The researchers judge it by feel | confirmed |
-| The patient stops when she is really interrupted, but not for a quiet "mhm" or a cough, and she does not jump in when the clinician pauses to think | confirmed, needs a test with real voices |
+| The patient stops when she is really interrupted, but not for a quiet "mhm" or a cough, and she does not jump in when the clinician pauses to think | confirmed, tested with a real voice on 31-Dec-2026 |
 | Ends after 30 minutes at the latest, enforced by the server. An end button is always visible | confirmed |
 | Required microphone check on screen 2, with a hint to use headphones. "Start conversation" becomes active only once the app hears the person | confirmed |
 | After a short break, the conversation continues: our server keeps the patient's session open for 2 minutes, and it stays one recording. After that, or if Azure fails, the person starts over with a new recording | confirmed |
@@ -86,7 +86,7 @@ open, so the patient keeps the whole conversation.
 |---|---|
 | Audio of both sides is stored. This is the critical data | confirmed |
 | Every conversation gets a transcript of both sides, with both voice models | confirmed |
-| Azure Speech in Sweden Central (MAI-Transcribe-2.5) turns the finished recording into text right after the call, the same way for both models. GPT-Live's own transcript is saved as well | confirmed, tested on 30 December 2026 |
+| Azure Speech in Sweden Central (MAI-Transcribe-2.5) turns the finished recording into text right after the call, the same way for both models. GPT-Live's own transcript is saved as well | confirmed, tested on 30-Dec-2026 |
 | Transcripts are never shown during the conversation, only on the recordings page | confirmed |
 | All processing and storage stays in the EU. No Global deployments | confirmed |
 | Data is stored under a code, without names or email addresses. Only the recordings page shows the names of the researchers | confirmed |
@@ -99,7 +99,7 @@ open, so the patient keeps the whole conversation.
 |---|---|
 | The researchers can access all saved recordings on a page of the app, their own, each other's and those of the participants. Right after a test, they can check there that theirs was saved | confirmed |
 | The page opens only with a researcher's access code, never with a participant's | confirmed |
-| It is a simple table, newest first: time, voice model, person (known from the code), length, number of turns, status, recording, transcript and, as the last column, comments. The status is complete, stopped midway or blocked by the filter | confirmed |
+| It is a simple table, newest first: time (for example "11:49 AM, 31-Dec-2026"), voice model, person (known from the code), length, number of turns, status, recording, transcript and, as the last column, comments. The status is complete, stopped midway or blocked by the filter | confirmed |
 | A recording button opens a small popup: play and pause, 15 seconds back and forward, and a slider | confirmed |
 | A transcript button opens a large popup with the transcript, so that recordings can be browsed without listening | confirmed |
 | Every researcher can comment on every recording, in plain text. Comments are kept separately with name and date, so nobody overwrites another one | confirmed |

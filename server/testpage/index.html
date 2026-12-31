@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice test</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { --ink: #1c374c; --line: #d5dee6; --accent: #0063a6; --soft: #eef2f6; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); }
+      body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+      h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+      section { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+      button { font: inherit; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+      button.second { background: #fff; color: var(--accent); } button:disabled { opacity: .4; cursor: default; }
+      .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: .75rem 0; }
+      .meter { flex: 1; min-width: 10rem; height: .75rem; border-radius: 99px; background: var(--soft); overflow: hidden; }
+      .meter div { height: 100%; width: 0; background: var(--accent); }
+      .voices { display: flex; justify-content: center; gap: 4rem; padding: 1.5rem 0; }
+      .voice { text-align: center; } .voice div { width: 5rem; height: 5rem; border-radius: 50%; margin: 0 auto .75rem; background: var(--soft); border: 3px solid var(--accent); }
+      label { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; } input[type=range] { grid-column: 1 / -1; width: 100%; }
+      #log { font: 13px/1.6 ui-monospace, monospace; max-height: 14rem; overflow: auto; background: var(--soft); border-radius: 8px; padding: .5rem .75rem; margin: 0; }
+      audio { width: 100%; } small, .quiet { color: #5a7184; } [hidden] { display: none !important; }
+    </style>
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <h1>Voice test</h1>
+    <p class="quiet">For trying out both voice models. The real interface comes later.</p>
+
+    <section>
+      <h2>1. Microphone</h2>
+      <div class="row">
+        <button id="open">Check the microphone</button>
+        <div class="meter"><div id="level"></div></div>
+      </div>
+      <p id="heard" class="quiet">Say a sentence. Headphones are best, but please also try it without.</p>
+    </section>
+
+    <section>
+      <h2>2. Conversation</h2>
+      <div class="row" id="choices">
+        <button data-model="realtime" disabled>Start with GPT-Realtime-2.1</button>
+        <button data-model="live" disabled>Start with GPT-Live-1.2</button>
+        <button id="continue" class="second" hidden>Continue the running conversation</button>
+      </div>
+      <details id="rules">
+        <summary>Turn-taking of GPT-Realtime-2.1</summary>
+        <div class="row">
+          <label style="flex: 1"><span>She stops when you talk over her for</span><output></output>
+            <input type="range" name="interrupt_after" min="0.2" max="1.5" step="0.1" value="0.6" /></label>
+          <label style="flex: 1"><span>She waits longer before she answers</span><output></output>
+            <input type="range" name="patience" min="0" max="2" step="0.1" value="0" /></label>
+        </div>
+        <small>GPT-Live-1.2 decides both by itself.</small>
+      </details>
+
+      <div id="running" hidden>
+        <div class="voices">
+          <div class="voice"><div id="you"></div>You</div>
+          <div class="voice"><div id="patient"></div>Patient</div>
+        </div>
+        <div class="row">
+          <button id="end">End the conversation</button>
+          <button id="break" class="second">Cut the connection for 10 seconds</button>
+          <span id="time" class="quiet"></span>
+        </div>
+      </div>
+      <p id="state" role="status"></p>
+      <pre id="log" hidden></pre>
+    </section>
+
+    <section>
+      <h2>3. Recordings on this computer</h2>
+      <p class="quiet">Left: you. Right: the patient.</p>
+      <div id="recordings"></div>
+    </section>
+  </body>
+</html>

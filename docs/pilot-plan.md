@@ -1,7 +1,7 @@
 # Implementation plan for the pilot
 
 **Goal:** each researcher can talk to the simulated patient for up to 30 minutes in the browser, with either voice model,
-and finds the recording and the transcript on the recordings page afterwards. Target: between 4 and 11 January 2027.
+and finds the recording and the transcript on the recordings page afterwards. Target: between 4-Jan-2027 and 11-Jan-2027.
 
 What the app has to do is in [requirements.md](requirements.md). This plan says how we build it and in which order. It is
 public, so the patient's texts and the study design stay out of it.
@@ -52,7 +52,10 @@ click. After 2 minutes the server ends the call.
 
 **Counting turns.** A turn is everything one person says until the other one speaks. "Mhm" and similar sounds do not count.
 
-## What the prototype showed on 30 December
+**Staying in role.** In 1 to 3 % of its answers, GPT-Realtime-2.1 first says a sentence of its own, such as "This is important,
+let me think about it". Azure marks that part, and the server leaves it out.
+
+## What the prototype showed on 30-Dec-2026
 
 | | GPT-Realtime-2.1 | GPT-Live-1.2 |
 |---|---|---|
@@ -80,7 +83,7 @@ The riskiest parts come first. The patient's texts are written alongside steps 1
 ### 2. The same on Azure
 
 - **Build:** storage, hosting, Azure Speech and all model deployments as Bicep files. Saving every 10 seconds, transcripts
-  after the call, and the GitHub workflow.
+  after the call, and the GitHub workflow. Until there are access codes, only the project lead's internet address gets in.
 - **Done when:** a full 30-minute call with each model runs on the deployed app, with a complete recording and transcript.
   Restarting the server during a call leaves a usable recording.
 

@@ -4,7 +4,7 @@ A web app for practising difficult conversations. Junior doctors and medical stu
 
 The simulated patients are entirely fictional.
 
-**Status:** planning. There is no working app here yet.
+**Status:** in development. The voice part already runs on a laptop, see [server/README.md](server/README.md). What comes next is in the [pilot plan](docs/pilot-plan.md).
 
 ## Not a crisis service
 

@@ -1,0 +1,31 @@
+[project]
+name = "ai-clinician-trainer-server"
+version = "0.1.0"
+description = "Server of the AI Clinician Trainer: runs the calls, records both sides and delivers the interface"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "numpy>=2",
+  "pydantic-ai-slim[openai-realtime]>=2.85,<3",
+  "soundfile>=0.13",
+  "uvicorn[standard]>=0.34",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28", "pytest>=8", "ruff>=0.15"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC240"]
